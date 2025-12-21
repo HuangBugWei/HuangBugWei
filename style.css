@@ -1,0 +1,124 @@
+/* --- 基礎設定 & 時間軸 (保持不變) --- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #f4f4f9; color: #333; line-height: 1.6; padding: 50px 20px; }
+.resume-container { max-width: 900px; margin: 0 auto; }
+h1 { text-align: center; margin-bottom: 50px; color: #2c3e50; }
+.timeline { position: relative; border-left: 4px solid #ddd; margin-left: 20px; padding-left: 40px; }
+.timeline-item { position: relative; margin-bottom: 50px; }
+.timeline-dot { position: absolute; width: 20px; height: 20px; background-color: #3498db; border: 4px solid #fff; border-radius: 50%; left: -52px; top: 0; box-shadow: 0 0 0 3px #ddd; }
+.timeline-card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.text-content { flex: 1; }
+.text-content .date { display: inline-block; background: #eef6ff; color: #3498db; padding: 4px 10px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; margin-bottom: 10px; }
+.text-content h3 { margin-bottom: 5px; font-size: 1.25rem; }
+.text-content h4 { color: #7f8c8d; font-weight: normal; margin-bottom: 15px; font-size: 1rem; }
+
+/* --- 照片堆疊組件 --- */
+.photo-zone { position: relative; width: 150px; height: 120px; flex-shrink: 0; cursor: pointer; perspective: 1000px; margin-top: 10px; }
+.photo-zone img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border: 4px solid #fff; box-shadow: 0 4px 6px rgba(0,0,0,0.3); border-radius: 4px; transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); }
+.photo-zone img:nth-child(n+4) { display: none; }
+.photo-zone img:nth-child(1) { z-index: 1; transform: rotate(-6deg) translateX(-2px); }
+.photo-zone img:nth-child(2) { z-index: 2; transform: rotate(4deg) translateY(-2px); }
+.photo-zone img:nth-child(3) { z-index: 3; transform: rotate(-2deg); }
+.photo-zone:hover img:nth-child(1) { transform: rotate(-15deg) translateX(-40px) translateY(10px); }
+.photo-zone:hover img:nth-child(2) { transform: rotate(0deg) translateY(-20px) scale(1.05); }
+.photo-zone:hover img:nth-child(3) { transform: rotate(15deg) translateX(40px) translateY(10px); }
+
+/* --- [新版] Lightbox 樣式 --- */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    justify-content: center;
+    align-items: center;
+}
+
+/* 內容容器：左中右排列 */
+.lightbox-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 1200px;
+    gap: 20px; /* 圖片之間的間距 */
+}
+
+/* 中間大圖容器 */
+.main-img-container {
+    flex: 2; /* 佔比較大 */
+    text-align: center;
+    position: relative;
+}
+
+.main-img-container img {
+    max-width: 100%;
+    max-height: 80vh; /* 高度限制 */
+    border-radius: 4px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.8);
+    transition: src 0.3s ease;
+}
+
+#lb-caption {
+    color: #ccc;
+    margin-top: 10px;
+    font-size: 1.1rem;
+}
+
+/* 左右小圖容器 */
+.side-img-container {
+    flex: 0.5; /* 佔比較小 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.side-img-container:hover {
+    transform: scale(1.05);
+}
+
+/* 左右圖片樣式 */
+.side-img-container img {
+    max-width: 100%;
+    max-height: 40vh; /* 比較矮 */
+    border-radius: 4px;
+    opacity: 0.5; /* 變暗 */
+    filter: grayscale(50%); /* 稍微灰階 */
+    transition: all 0.3s;
+}
+
+/* Hover 預覽圖時變亮 */
+.side-img-container:hover img {
+    opacity: 1;
+    filter: grayscale(0%);
+}
+
+/* 關閉按鈕 X */
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    color: white;
+    font-size: 45px;
+    cursor: pointer;
+    z-index: 10000;
+}
+
+/* --- RWD 手機版 --- */
+@media (max-width: 768px) {
+    .lightbox-content {
+        gap: 5px;
+    }
+    /* 手機上隱藏左右圖，只留箭頭功能，或者讓它們變得非常小 */
+    .side-img-container {
+        flex: 0.2; 
+        opacity: 0.8; 
+    }
+    .side-img-container img {
+        height: 10vh; /* 手機上預覽圖很小 */
+    }
+    .timeline-card { flex-direction: column; }
+    .photo-zone { width: 100%; height: 180px; margin-top: 15px; }
+}

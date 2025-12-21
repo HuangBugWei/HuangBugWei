@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dynamic CV</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="resume-container">
+        <h1>My Experience</h1>
+        <!-- 這裡現在是空的，JS 會自動把內容生出來 -->
+        <div class="timeline" id="timeline-container"></div>
+    </div>
+
+    <!-- 進階燈箱結構 -->
+    <div id="lightbox" class="lightbox">
+        <span class="close-btn" onclick="closeLightbox()">&times;</span>
+        
+        <!-- 這是新的佈局：左圖 + 中間大圖 + 右圖 -->
+        <div class="lightbox-content">
+            <div class="side-img-container left" onclick="changeImage(-1)">
+                <img id="lb-prev-img" src="">
+            </div>
+            
+            <div class="main-img-container">
+                <img id="lb-main-img" src="">
+                <div id="lb-caption"></div>
+            </div>
+
+            <div class="side-img-container right" onclick="changeImage(1)">
+                <img id="lb-next-img" src="">
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
